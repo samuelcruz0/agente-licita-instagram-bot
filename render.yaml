@@ -1,0 +1,44 @@
+# Render blueprint — sobe o "cérebro Claude" do Agente Licita como serviço
+# separado do app principal (rootDir = instagram-bot).
+#
+# Duas formas de criar no Render:
+# 1) Dashboard → New → Web Service → conectar o GitHub → "Root Directory":
+#    digitar `instagram-bot` (a pasta do bot) → Build: npm install →
+#    Start: node server.js. Adicionar as env vars abaixo.
+# 2) Usar este blueprint: New → Blueprint (mais abaixo está o serviço).
+#
+# IMPORTANTE (custo): troque o plano grátis pelo plano pago quando o bot
+# responder muito (o grátis dorme com inatividade — o bot fica "lento para
+# responder" na primeira mensagem de cada 15 min sem uso).
+services:
+  - type: web
+    name: agente-licita-instagram-bot
+    runtime: node
+    plan: free
+    rootDir: instagram-bot
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Chave da API da Anthropic (claude.ai/console → API keys). Sem ela,
+      # o bot roda em MODO TESTE (resposta fixa). COLE aqui ou no painel.
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      # Segredo que o ManyChat envia no query ?token= do webhook.
+      - key: MANYCHAT_WEBHOOK_TOKEN
+        sync: false
+      # Modelo (opcional). Padrão: claude-opus-5.
+      - key: CLAUDE_MODEL
+        value: claude-opus-5
+      # Modo B (opcional): chave da API do ManyChat Some-bot (Instagram).
+      # Só para quem quer o bot entregando a resposta sozinho pela API.
+      - key: MANYCHAT_API_TOKEN
+        sync: false
+      # "1" grava as conversas em data/conversas.json (para auditar).
+      - key: LOG_CONVERSAS
+        value: "0"
+      # Número real do WhatsApp do Samuel (DDI+DDD+número, sem + e sem espaços).
+      - key: WHATSAPP_NUMERO
+        sync: false

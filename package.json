@@ -1,0 +1,18 @@
+{
+  "name": "agente-licita-instagram-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cérebro Claude do Agente Licita — recebe webhooks do ManyChat (directs, comentários, ajuda de conteúdo) e responde pela API da Anthropic.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test-smoke.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.120.0",
+    "express": "^4.21.2"
+  }
+}
