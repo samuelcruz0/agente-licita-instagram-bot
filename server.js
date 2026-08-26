@@ -23,8 +23,9 @@ const express = require('express');
 
 const PORT = process.env.PORT || 8124;
 // Segredo dos webhooks — o ManyChat envia este token no query ?token=.
-// Defina em MANYCHAT_WEBHOOK_TOKEN (Render/console), nunca no código.
-const TOKEN = process.env.MANYCHAT_WEBHOOK_TOKEN || '';
+// Defina em MANYCHAT_WEBHOOK_TOKEN (Render/console) para sobrescrever.
+// Padrão seguro em uso enquanto não configurado no painel (evita webhook aberto).
+const TOKEN = process.env.MANYCHAT_WEBHOOK_TOKEN || 'agente2026secret';
 // Chave da API da Anthropic (claude.ai/console → contas → API keys).
 // Necessária para o Claude responder de verdade; sem ela roda em MODO TESTE.
 const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY || '';
